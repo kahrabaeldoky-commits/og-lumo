@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>OG Lumo</title>
+
+<style>
+body{
+  background:#111;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+}
+.song{
+  background:#1e1e1e;
+  margin:20px auto;
+  padding:20px;
+  border-radius:10px;
+  width:300px;
+}
+.star{
+  font-size:30px;
+  cursor:pointer;
+  color:gray;
+}
+.star.active{
+  color:gold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>OG Lumo</h1>
+<p>قيّم الأغاني ⭐</p>
+
+<div class="song">
+  <h2>Take Me Away I</h2>
+  <audio controls src="song1.mp3"></audio><br><br>
+  <span class="star" onclick="rate(1,1)">★</span>
+  <span class="star" onclick="rate(1,2)">★</span>
+  <span class="star" onclick="rate(1,3)">★</span>
+  <span class="star" onclick="rate(1,4)">★</span>
+  <span class="star" onclick="rate(1,5)">★</span>
+</div>
+
+<div class="song">
+  <h2>Take Me Away II</h2>
+  <audio controls src="song2.mp3"></audio><br><br>
+  <span class="star" onclick="rate(2,1)">★</span>
+  <span class="star" onclick="rate(2,2)">★</span>
+  <span class="star" onclick="rate(2,3)">★</span>
+  <span class="star" onclick="rate(2,4)">★</span>
+  <span class="star" onclick="rate(2,5)">★</span>
+</div>
+
+<script>
+function rate(song, stars){
+  localStorage.setItem("song"+song, stars);
+  load();
+}
+
+function load(){
+  for(let s=1;s<=2;s++){
+    let r = localStorage.getItem("song"+s);
+    let stars = document.querySelectorAll(".song:nth-of-type("+s+") .star");
+    stars.forEach((star,i)=>{
+      star.classList.toggle("active", i < r);
+    });
+  }
+}
+load();
+</script>
+
+</body>
+</html>
